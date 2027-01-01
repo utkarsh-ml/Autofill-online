@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoFill AI — Coding editor demo</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui;background:#101725;color:#edf3ff;max-width:1060px;margin:40px auto;padding:0 22px}h1{font-size:28px}main{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:24px}section{background:#182236;border:1px solid #344058;padding:18px;border-radius:12px}textarea{width:100%;height:370px;resize:vertical;font:15px/1.6 monospace;background:#111927;color:#cbe2ff;border:1px solid #44526b;padding:15px;border-radius:8px}label{display:block;font-weight:650;margin-bottom:8px}small{color:#a9b8d2} @media(max-width:720px){main{display:block}section{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<h1>HTML practice workspace</h1>
+<main>
+<section><h2>Task</h2><p>Keep the existing heading. Add a paragraph that says "Welcome to my website" immediately after it. Preserve the HTML structure.</p><small>Try the extension's Scan &amp; Fill button. The extension should edit index.html.</small></section>
+<section><label for="html-code">HTML code editor — index.html</label><textarea id="html-code" spellcheck="false">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;title&gt;My first website&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, world!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+<button id="check-code" type="button" style="margin-top:12px;padding:12px;border:0;border-radius:6px;background:#315fd5;color:white;font-weight:600;cursor:pointer">Check Your Code</button>
+<p id="feedback" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script>
+document.getElementById("check-code").addEventListener("click",()=>{
+ const code=document.getElementById("html-code").value;
+ const doc=new DOMParser().parseFromString(code,"text/html");
+ const h=doc.querySelector("h1"),p=h?.nextElementSibling;
+ const feedback=document.getElementById("feedback");
+ if(h?.textContent.trim()==="Hello, world!"&&p?.tagName==="P"&&p.textContent.trim()==="Welcome to my website")feedback.textContent="All tests passed.";
+ else feedback.textContent="Tests failed. Keep the existing heading, then add a paragraph containing exactly: Welcome to my website";
+});
+</script>
+</body>
+</html>

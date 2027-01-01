@@ -1,0 +1,45 @@
+:root {color-scheme:light dark;font:14px system-ui,sans-serif;color:#172033;background:#fff;}
+* {box-sizing:border-box}
+body {width:330px;margin:0}
+header {display:flex;align-items:center;gap:12px;padding:20px 20px 10px}
+.icon {background:#e8f0ff;color:#315fd5;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:25px}
+h1 {font-size:19px;margin:0} header p {color:#687184;margin:3px 0 0;font-size:12px}
+main {padding:12px 20px 18px}
+button {width:100%;font:inherit;font-weight:650;border:0;cursor:pointer;border-radius:9px;padding:12px}
+button:disabled {opacity:.55;cursor:default}
+.primary {background:#315fd5;color:#fff}
+.primary:hover:not(:disabled){background:#254dbb}
+#status {line-height:1.45;font-size:13px;min-height:19px;margin:12px 0;color:#59657b;overflow-wrap:anywhere}
+#status.error {color:#b3261e} #status.success {color:#16704e}
+details {border-top:1px solid #e4e7ed;padding-top:12px}
+summary {cursor:pointer;font-weight:600}
+form {display:grid;gap:8px;margin-top:12px}
+label {font-size:12px;font-weight:650}
+input,select {width:100%;padding:10px;border:1px solid #cfd5df;border-radius:7px;font:inherit;background:transparent;color:inherit}
+.inline-row {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:500}
+.inline-row select {width:auto;padding:5px 8px;font-size:12px}
+.local-server {border:1px solid #e4e7ed;border-radius:8px;padding:10px;margin:10px 0;display:grid;gap:6px}
+.server-line {display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.connection {font-size:11px;padding:2px 8px;border-radius:999px;background:#eef1f6;color:#59657b}
+.connection.online {background:#e1f5ec;color:#16704e}
+.btn-row {display:flex;gap:8px}
+.btn-row button {flex:1}
+@media(prefers-color-scheme:dark){.local-server{border-color:#374050}.connection{background:#2b3240;color:#a7b1c5}.connection.online{background:#183a2c;color:#77dcae}}
+.secondary {border:1px solid #cfd5df;background:transparent;color:inherit;padding:9px}
+.quiet {background:none;color:#687184;padding:7px}
+footer {font-size:11px;line-height:1.5;color:#687184;margin-top:15px}
+@media (prefers-color-scheme:dark){:root{background:#171c26;color:#f3f4f7} .icon{background:#263b66;color:#c0d3ff} header p,footer,.quiet,#status{color:#a7b1c5} #status.error{color:#ffaaa3} #status.success{color:#77dcae} details,input,select,.secondary{border-color:#374050} select option{background:#171c26;color:#f3f4f7}}
+
+.instruction-label{display:block;margin-bottom:5px}
+textarea{width:100%;padding:9px;border:1px solid #cfd5df;border-radius:7px;background:transparent;color:inherit;font:inherit;resize:vertical;margin-bottom:10px;min-height:60px}
+
+header h1 small{font-size:11px;color:#687184;font-weight:500}
+.controls{display:grid;gap:8px;margin:1px 0 13px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer}
+.toggle input{accent-color:#315fd5;width:16px;height:16px;margin:0}
+.hint{font-size:11px;color:#687184;margin:0;line-height:1.4}
+.stop{background:transparent;color:#be3931;border:1px solid #be3931;margin-top:8px}
+[hidden]{display:none!important}
+.progress{display:flex;justify-content:space-between;gap:5px;align-items:center;background:#eff4ff;border-radius:8px;padding:9px 10px;margin-top:12px;color:#315fd5;font-size:12px}
+.progress span{font-size:11px}
+@media(prefers-color-scheme:dark){.progress{background:#263b66;color:#c0d3ff}.hint,header h1 small{color:#a7b1c5}.stop{color:#ffaaa3;border-color:#ffaaa3}}

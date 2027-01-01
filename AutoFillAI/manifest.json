@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AutoFill AI",
+  "version": "5.1.0",
+  "description": "AI writing, practice test correction, and continuous Submit & Continue via Local AI or Cloud API.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://integrate.api.nvidia.com/*",
+    "https://api.groq.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "AutoFill AI",
+    "default_popup": "popup.html"
+  }
+}

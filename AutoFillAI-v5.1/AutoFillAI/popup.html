@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="popup.css">
+<title>AutoFill AI</title>
+</head>
+<body>
+<header><span class="icon" aria-hidden="true">✦</span><div><h1>AutoFill AI <small>v5.1</small></h1><p>Local AI &amp; Cloud API · Continuous</p></div></header>
+<main>
+  <label class="instruction-label" for="instruction">Instruction (optional)</label>
+  <textarea id="instruction" rows="3" placeholder="Leave blank to answer the page, or describe what to write."></textarea>
+  <section class="controls" aria-label="Automation settings">
+    <label class="toggle"><input id="check" type="checkbox" checked> Automatically check answers</label>
+    <label class="toggle"><input id="repair" type="checkbox" checked> Analyze and correct errors</label>
+    <label class="toggle"><input id="advance" type="checkbox" checked> Auto-advance (Submit &amp; Continue)</label>
+    <label class="toggle"><input id="quiz" type="checkbox" checked> Auto-finish quizzes (Finish quiz)</label>
+    <label class="toggle"><input id="fallback" type="checkbox" checked> Auto-switch model &amp; Local AI on limit</label>
+    <label class="inline-row" for="max-steps">Max steps
+      <select id="max-steps">
+        <option value="0">Unlimited (continuous)</option>
+        <option value="5">5 steps</option>
+        <option value="10">10 steps</option>
+        <option value="25">25 steps</option>
+        <option value="50">50 steps</option>
+      </select>
+    </label>
+    <p class="hint">Clicks Submit &amp; Continue / Next after a verified pass. Runs continuously until stopped.</p>
+  </section>
+  <button id="run" class="primary">Start automation</button>
+  <button id="stop" class="stop" hidden>Stop</button>
+  <div id="progress" class="progress" hidden><strong id="stage">Ready</strong><span id="stats"></span></div>
+  <p id="status" role="status" aria-live="polite">Choose Local AI or set an API key to get started.</p>
+  <div id="local-box" class="local-server" hidden>
+    <div class="server-line"><strong>Local model (llama.cpp)</strong><span id="connection" class="connection">Not tested</span></div>
+    <p class="hint">127.0.0.1:18181 · no API key needed</p>
+    <button class="secondary" id="test" type="button">Test local connection</button>
+  </div>
+  <details id="settings">
+    <summary>API &amp; Local model settings</summary>
+    <form id="settings-form">
+      <label for="provider">AI Provider</label>
+      <select id="provider">
+        <option value="local">Local AI (llama.cpp 127.0.0.1:18181)</option>
+        <option value="groq">Groq (openai/gpt-oss-120b)</option>
+        <option value="openrouter">OpenRouter (Free: openrouter/free)</option>
+        <option value="cloudflare">Cloudflare Workers AI (Free tier)</option>
+        <option value="sambanova">SambaNova Cloud (Free: gpt-oss-120b)</option>
+        <option value="nvidia">NVIDIA NIM (Nemotron 3.5 120B)</option>
+        <option value="openai">OpenAI (Cloud API)</option>
+        <option value="gemini">Google Gemini (OpenAI-compat)</option>
+        <option value="custom">Custom OpenAI-compatible</option>
+      </select>
+      <div id="key-wrap">
+        <label for="key">API key</label>
+        <input id="key" type="password" placeholder="gsk_... or sk-..." autocomplete="off" spellcheck="false">
+      </div>
+      <label for="api-url">API endpoint URL</label>
+      <input id="api-url" type="url" value="http://127.0.0.1:18181" spellcheck="false">
+      <label for="model">Model</label>
+      <input id="model" type="text" value="autofill-local" spellcheck="false">
+      <button class="secondary" type="submit">Save settings</button>
+      <button class="quiet" id="clear" type="button">Remove saved key</button>
+    </form>
+  </details>
+  <details id="training">
+    <summary>Local model training &amp; memory</summary>
+    <form id="training-form">
+      <label class="toggle"><input id="few-shot" type="checkbox" checked> Use past solved examples (in-context)</label>
+      <p class="hint" id="training-count">Saved verified examples: 0</p>
+      <div class="btn-row">
+        <button class="secondary" id="export-training" type="button">Export JSONL</button>
+        <button class="quiet" id="clear-training" type="button">Clear</button>
+      </div>
+    </form>
+  </details>
+  <footer>Works with local llama.cpp (127.0.0.1:18181) or cloud APIs. Verified passes are saved locally to improve accuracy and export for LoRA fine-tuning.</footer>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>
